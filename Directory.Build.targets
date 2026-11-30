@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup Condition="'$(IsPackable)' == 'true'">
+    <Version>1.0.0</Version>
+    <Authors>Олександр Загоруйко</Authors>
+    <Company>sunmeat.dev</Company>
+    <Copyright>Copyright © 2026 Oleksandr Zahoruiko (sunmeat.dev)</Copyright>
+    <PackageReleaseNotes>Initial release with type and object inspection, safe assembly and C# analysis, UML, architecture checks and offline reports.</PackageReleaseNotes>
+    <PackageTags>reflection;metadata;roslyn;uml;architecture;documentation;csharp</PackageTags>
+    <PackageProjectUrl>https://sunmeat.dev/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/sunmeat/lens</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>lens.png</PackageIcon>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)LICENSE;$(MSBuildThisFileDirectory)CHANGELOG.md;$(MSBuildThisFileDirectory)README.md;$(MSBuildThisFileDirectory)README.uk.md;$(MSBuildThisFileDirectory)docs/lens.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

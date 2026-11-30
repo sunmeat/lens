@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+      - name: Restore and audit dependencies
+        run: dotnet restore -p:NuGetAuditMode=all
+      - name: Verify formatting
+        run: dotnet format --verify-no-changes --no-restore
+      - name: Release build and analyzers
+        run: dotnet build -c Release --no-restore -p:EnableNETAnalyzers=true
+      - name: Unit and integration tests on every target
+        run: dotnet test -c Release --no-build --no-restore --collect "XPlat Code Coverage" --settings tests/coverage.runsettings --results-directory TestResults
+      - name: Summarize and validate core coverage
+        if: runner.os == 'Linux'
+        env:
+          LENS_MIN_LINE_COVERAGE: ${{ vars.LENS_MIN_LINE_COVERAGE || '90' }}
+        run: python3 scripts/check-coverage.py TestResults --expected 4 --minimum "$LENS_MIN_LINE_COVERAGE"
+      - name: Verify both READMEs (Unix)
+        if: runner.os != 'Windows'
+        run: bash scripts/check-readme.sh
+      - name: Verify both READMEs (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/check-readme.ps1
+      - name: Pack
+        run: dotnet pack -c Release --no-build --no-restore -o artifacts
+      - name: Verify package contents and local installation (Unix)
+        if: runner.os != 'Windows'
+        run: bash scripts/check-package.sh artifacts
+      - name: Verify package contents and local installation (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/check-package.ps1 artifacts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: runner.os == 'Linux'
+        with:
+          name: Sunmeat.Lens-packages
+          path: |
+            artifacts/*.nupkg
+            artifacts/*.snupkg
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: Lens-coverage-${{ matrix.os }}
+          path: TestResults/**/coverage.cobertura.xml

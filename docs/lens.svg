@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Sunmeat.Lens">
+  <defs>
+    <linearGradient id="lens" x1="12" y1="8" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5e63fe"/>
+      <stop offset=".52" stop-color="#4540cb"/>
+      <stop offset="1" stop-color="#182e8b"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="20" y1="12" x2="83" y2="89" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#292a7b"/>
+      <stop offset="1" stop-color="#111b4e"/>
+    </linearGradient>
+  </defs>
+  <path d="M82 83l25 25" fill="none" stroke="#19236b" stroke-width="19" stroke-linecap="round"/>
+  <path d="M82 83l25 25" fill="none" stroke="url(#lens)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="53" cy="53" r="42" fill="url(#lens)" stroke="#91aaff" stroke-width="2.5"/>
+  <circle cx="53" cy="53" r="33" fill="url(#glass)" stroke="#7489ff" stroke-width="1.5"/>
+  <path d="M40 41l-11 12 11 12m26-24l11 12-11 12" fill="none" stroke="#c7e3ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M53 42v22" stroke="#6ad9ff" stroke-width="2.5"/>
+  <circle cx="53" cy="42" r="4" fill="#b1edff"/>
+  <circle cx="53" cy="53" r="4" fill="#7fa6ff"/>
+  <circle cx="53" cy="64" r="4" fill="#b1edff"/>
+</svg>

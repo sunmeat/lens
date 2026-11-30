@@ -1,0 +1,51 @@
+name: Publish NuGet
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_package:
+        description: Type Sunmeat.Lens to confirm publication
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-nuget
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.confirm_package == 'Sunmeat.Lens'
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+      - run: bash scripts/check-readme.sh
+      - run: dotnet restore -p:NuGetAuditMode=all
+      - run: dotnet build -c Release --no-restore
+      - run: dotnet test -c Release --no-build --no-restore --collect "XPlat Code Coverage" --settings tests/coverage.runsettings --results-directory TestResults
+      - run: python3 scripts/check-coverage.py TestResults --expected 4 --minimum 90
+      - run: dotnet pack -c Release --no-build --no-restore -o artifacts
+      - run: bash scripts/check-package.sh artifacts
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        id: nuget
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Publish packages and symbols
+        env:
+          LENS_NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: |
+          dotnet nuget push artifacts/Sunmeat.Lens.1.0.0.nupkg --api-key "$LENS_NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          dotnet nuget push artifacts/Sunmeat.Lens.Roslyn.1.0.0.nupkg --api-key "$LENS_NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

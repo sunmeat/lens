@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(LensFrameworks)</TargetFrameworks>
+    <PackageId>Sunmeat.Lens</PackageId>
+    <IsPackable>true</IsPackable>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>See beyond the code. Inspect .NET types, objects and assemblies, generate UML and explore architecture offline.</Description>
+  </PropertyGroup>
+</Project>
