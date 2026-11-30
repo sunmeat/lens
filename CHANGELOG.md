@@ -7,3 +7,4 @@
 - Added the optional Roslyn frontend for C# source, SDK project declarations and local solution references.
 - Added public API comparison, architecture rules, bounded design pattern heuristics, code metrics and educational rubrics.
 - Added bilingual documentation, sample projects, package smoke tests and cross-platform CI.
+- Added high-resolution PNG and JPEG class diagram export, editable project blueprints and C# project generation.

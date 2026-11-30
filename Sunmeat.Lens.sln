@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sunmeat.Lens.Benchmarks", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lens.Verify", "scripts\Lens.Verify\Lens.Verify.csproj", "{01A020A7-2439-40D6-BF41-0C69704534E8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sunmeat.Lens.Raster", "src\Sunmeat.Lens.Raster\Sunmeat.Lens.Raster.csproj", "{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -111,6 +113,18 @@ Global
 		{01A020A7-2439-40D6-BF41-0C69704534E8}.Release|x64.Build.0 = Release|Any CPU
 		{01A020A7-2439-40D6-BF41-0C69704534E8}.Release|x86.ActiveCfg = Release|Any CPU
 		{01A020A7-2439-40D6-BF41-0C69704534E8}.Release|x86.Build.0 = Release|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Debug|x64.Build.0 = Debug|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Debug|x86.Build.0 = Debug|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Release|x64.ActiveCfg = Release|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Release|x64.Build.0 = Release|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Release|x86.ActiveCfg = Release|Any CPU
+		{C09AAE60-B10D-454A-B0D7-0A3D5353C36D}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

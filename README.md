@@ -16,14 +16,15 @@ Inspect .NET types and assemblies, generate UML, and explore dependencies in an 
 
 ## Install
 
-Version **1.0.0** is prepared for release. Use the local build before NuGet.org publication. The Roslyn package is optional for C# files, projects and solutions.
+Version **1.0.0** is prepared for release. Use the local build before NuGet.org publication. The optional Roslyn package analyzes C# files, projects and solutions. The Raster package exports PNG and JPEG.
 
 ```shell
 dotnet add package Sunmeat.Lens --version 1.0.0
 dotnet add package Sunmeat.Lens.Roslyn --version 1.0.0
+dotnet add package Sunmeat.Lens.Raster --version 1.0.0
 ```
 
-Both packages target .NET 8, 9, 10 and 11. [Compatibility](https://github.com/sunmeat/lens/blob/main/docs/compatibility.md) · [Build and publish](https://github.com/sunmeat/lens/blob/main/docs/publishing.md)
+All three packages target .NET 8, 9, 10 and 11. [Compatibility](https://github.com/sunmeat/lens/blob/main/docs/compatibility.md) · [Build and publish](https://github.com/sunmeat/lens/blob/main/docs/publishing.md)
 
 ## Quick start
 
@@ -91,6 +92,37 @@ Generate class, object, namespace and explicitly mapped component diagrams. Expo
 The English and Ukrainian architecture reports support type search, namespace filters, selection, relationship navigation, zoom and a light or dark interface.
 
 ![Offline architecture report with selected type](https://raw.githubusercontent.com/sunmeat/lens/main/docs/screenshots/architecture-report.png)
+
+## High-resolution UML from C# and project generation from JSON
+
+**Generate UML class diagrams from C# files and save them as lossless PNG, high-quality JPEG or JSON.** Raster output uses the same geometry, themes and wrapped member signatures as SVG. The default scale is 3× and the default JPEG quality is 96 out of 100.
+
+**Create a new C# project from a `.lens.json` file.** The versioned format accepts full source text and structured class presets. Generation creates a `.csproj` and its `.cs` files in a new directory. `classes.diagram.json` contains nodes and relationships for visualization.
+
+```csharp
+using Sunmeat.Lens;
+using Sunmeat.Lens.Raster;
+using Sunmeat.Lens.Roslyn;
+
+var input = Directory.CreateTempSubdirectory("lens-csharp-");
+var file = Path.Combine(input.FullName, "Orders.cs");
+File.WriteAllText(file, """
+    public interface IOrder { string Number { get; } }
+    public sealed record Order(string Number) : IOrder;
+    """);
+
+var blueprint = LensProjectBlueprint.FromFiles("Orders", [file]);
+var diagram = blueprint.Analyze().ToClassDiagram(new UmlOptions { Theme = LensTheme.Blueprint });
+diagram.SavePng("classes.png", new LensRasterOptions { Scale = 4 });
+diagram.SaveJpeg("classes.jpg", new LensRasterOptions { Scale = 4, JpegQuality = 97 });
+diagram.Save("classes.diagram.json");
+
+blueprint.SaveJson("project.lens.json");
+var project = LensProjectBlueprint.LoadJson("project.lens.json").GenerateProject("RecreatedOrders");
+Console.WriteLine(project);
+```
+
+[JSON schema](https://github.com/sunmeat/lens/blob/main/docs/project-blueprint.schema.json) · [Ready-to-use preset](https://github.com/sunmeat/lens/blob/main/examples/BlueprintDemo/gallery.lens.json) · [API and examples](https://github.com/sunmeat/lens/blob/main/docs/blueprints.md)
 
 ## Rules, compatibility and learning
 

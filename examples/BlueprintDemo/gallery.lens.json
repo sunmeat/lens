@@ -1,0 +1,40 @@
+{
+  "schema": "sunmeat-lens-project",
+  "schemaVersion": 1,
+  "projectName": "Gallery.Blueprint",
+  "targetFramework": "net10.0",
+  "files": [
+    {
+      "path": "Models/Artwork.cs",
+      "namespace": "Gallery.Models",
+      "types": [
+        {
+          "name": "IDisplayable",
+          "kind": "interface",
+          "members": [ "string Label { get; }" ]
+        },
+        {
+          "name": "Artwork",
+          "modifiers": [ "abstract" ],
+          "baseTypes": [ "IDisplayable" ],
+          "members": [ "public abstract string Label { get; }" ]
+        }
+      ]
+    },
+    {
+      "path": "Models/Painting.cs",
+      "namespace": "Gallery.Models",
+      "types": [
+        {
+          "name": "Painting",
+          "modifiers": [ "sealed" ],
+          "baseTypes": [ "Artwork" ],
+          "members": [
+            "public Painting(string label) { Label = label; }",
+            "public override string Label { get; }"
+          ]
+        }
+      ]
+    }
+  ]
+}

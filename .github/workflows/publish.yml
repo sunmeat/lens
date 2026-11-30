@@ -49,3 +49,4 @@ jobs:
         run: |
           dotnet nuget push artifacts/Sunmeat.Lens.1.0.0.nupkg --api-key "$LENS_NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
           dotnet nuget push artifacts/Sunmeat.Lens.Roslyn.1.0.0.nupkg --api-key "$LENS_NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          dotnet nuget push artifacts/Sunmeat.Lens.Raster.1.0.0.nupkg --api-key "$LENS_NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

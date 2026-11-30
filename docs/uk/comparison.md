@@ -18,3 +18,5 @@
 | Doxygen | Документація API різними мовами | [GPL-2.0](https://github.com/doxygen/doxygen/blob/master/LICENSE) |
 
 Sunmeat.Lens експортує синтаксис діаграм і самостійно візуалізує SVG. Ядро не має зовнішніх залежностей від пакетів. Sunmeat.Lens.Roslyn залежить від окремого пакета Microsoft.CodeAnalysis.CSharp. Інструменти тестування й вимірювання постачаються окремо.
+
+Sunmeat.Lens.Raster використовує додаткові пакети [Svg.Skia](https://www.nuget.org/packages/Svg.Skia/5.2.4) та [SkiaSharp](https://github.com/mono/SkiaSharp) під ліцензією MIT.

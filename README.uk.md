@@ -16,14 +16,15 @@
 
 ## Встановлення
 
-Версію **1.0.0** підготовлено до випуску. До публікації на NuGet.org використовуйте локальну збірку. Пакет Roslyn є додатковим для файлів, проєктів і рішень C#.
+Версію **1.0.0** підготовлено до випуску. До публікації на NuGet.org використовуйте локальну збірку. Додатковий пакет Roslyn аналізує файли, проєкти й рішення C#. Пакет Raster експортує PNG і JPEG.
 
 ```shell
 dotnet add package Sunmeat.Lens --version 1.0.0
 dotnet add package Sunmeat.Lens.Roslyn --version 1.0.0
+dotnet add package Sunmeat.Lens.Raster --version 1.0.0
 ```
 
-Обидва пакети орієнтовані на .NET 8, 9, 10 і 11. [Сумісність](https://github.com/sunmeat/lens/blob/main/docs/uk/compatibility.md) · [Збирання й публікація](https://github.com/sunmeat/lens/blob/main/docs/uk/publishing.md)
+Усі три пакети орієнтовані на .NET 8, 9, 10 і 11. [Сумісність](https://github.com/sunmeat/lens/blob/main/docs/uk/compatibility.md) · [Збирання й публікація](https://github.com/sunmeat/lens/blob/main/docs/uk/publishing.md)
 
 ## Швидкий старт
 
@@ -91,6 +92,37 @@ rubric.Evaluate(model).SaveHtml("review.html", LensLanguage.Ukrainian);
 Англійські й українські звіти про архітектуру підтримують пошук типів, фільтрацію за простором імен, вибір вузлів, переходи за зв’язками, масштабування і світлий або темний вигляд.
 
 ![Автономний звіт із вибраним типом](https://raw.githubusercontent.com/sunmeat/lens/main/docs/screenshots/architecture-report.png)
+
+## Діаграми з C# у PNG і JPEG та створення проєктів із JSON
+
+**Створюйте UML-діаграми класів із файлів C# і зберігайте їх у PNG без втрат, JPEG високої якості або JSON.** Растровий експорт використовує ту саму геометрію, теми й перенесення довгих сигнатур, що й SVG. Типовий масштаб — 3×, типова якість JPEG — 96 зі 100.
+
+**Створюйте новий проєкт C# із файлу `.lens.json`.** Версійований формат підтримує повний текст вихідних файлів і декларативні шаблони класів. Генератор створює `.csproj` та файли `.cs` у новому каталозі. `classes.diagram.json` містить вузли та зв’язки для візуалізації.
+
+```csharp
+using Sunmeat.Lens;
+using Sunmeat.Lens.Raster;
+using Sunmeat.Lens.Roslyn;
+
+var input = Directory.CreateTempSubdirectory("lens-csharp-");
+var file = Path.Combine(input.FullName, "Orders.cs");
+File.WriteAllText(file, """
+    public interface IOrder { string Number { get; } }
+    public sealed record Order(string Number) : IOrder;
+    """);
+
+var blueprint = LensProjectBlueprint.FromFiles("Orders", [file]);
+var diagram = blueprint.Analyze().ToClassDiagram(new UmlOptions { Theme = LensTheme.Blueprint });
+diagram.SavePng("classes.png", new LensRasterOptions { Scale = 4 });
+diagram.SaveJpeg("classes.jpg", new LensRasterOptions { Scale = 4, JpegQuality = 97 });
+diagram.Save("classes.diagram.json");
+
+blueprint.SaveJson("project.lens.json");
+var project = LensProjectBlueprint.LoadJson("project.lens.json").GenerateProject("RecreatedOrders");
+Console.WriteLine(project);
+```
+
+[Схема JSON](https://github.com/sunmeat/lens/blob/main/docs/project-blueprint.schema.json) · [Готовий шаблон](https://github.com/sunmeat/lens/blob/main/examples/BlueprintDemo/gallery.lens.json) · [API та приклади](https://github.com/sunmeat/lens/blob/main/docs/uk/blueprints.md)
 
 ## Правила, сумісність і навчання
 

@@ -28,7 +28,7 @@ def main():
     for index, path in enumerate(files, 1):
         root = ET.parse(path).getroot()
         packages = root.findall("./packages/package")
-        if {p.get("name") for p in packages} != {"Sunmeat.Lens", "Sunmeat.Lens.Roslyn"}:
+        if {p.get("name") for p in packages} != {"Sunmeat.Lens", "Sunmeat.Lens.Roslyn", "Sunmeat.Lens.Raster"}:
             raise SystemExit(f"Unexpected coverage assembly in {path}")
         valid = int(root.attrib["lines-valid"])
         covered = int(root.attrib["lines-covered"])

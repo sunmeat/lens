@@ -1,10 +1,25 @@
 using LensExamples.Gallery;
 using Sunmeat.Lens;
+using Sunmeat.Lens.Raster;
 using Sunmeat.Lens.Roslyn;
 
 if (args is ["--demo", var directory])
 {
     Demo(directory);
+    return;
+}
+if (args is ["--diagram", var source, var output])
+{
+    Directory.CreateDirectory(output);
+    var blueprint = LensProjectBlueprint.FromFiles("LensExport", [source]);
+    var diagram = blueprint.Analyze().ToClassDiagram();
+    SaveDiagram(diagram, output, "classes");
+    blueprint.SaveJson(Path.Combine(output, "project.lens.json"));
+    return;
+}
+if (args is ["--blueprint", var preset, var destination])
+{
+    Console.WriteLine(LensProjectBlueprint.LoadJson(preset).GenerateProject(destination));
     return;
 }
 Console.WriteLine("Sunmeat.Lens · See beyond the code.");
@@ -74,8 +89,15 @@ static void Demo(string directory)
     Directory.CreateDirectory(directory);
     var model = Lens.InAssembly(typeof(Artwork).Assembly).Public().Find();
     var classes = Lens.Uml(typeof(GalleryItem), typeof(Artwork), typeof(IDisplayable), typeof(Painting), typeof(Projection));
-    foreach (var extension in new[] { ".svg", ".puml", ".mmd", ".dot" })
-        classes.Save(Path.Combine(directory, "class-diagram" + extension));
+    SaveDiagram(classes, directory, "class-diagram");
+
+    var preset = Path.Combine(AppContext.BaseDirectory, "gallery.lens.json");
+    var blueprint = LensProjectBlueprint.LoadJson(preset);
+    blueprint.SaveJson(Path.Combine(directory, "gallery.lens.json"));
+    var generatedProject = Path.Combine(directory, "BlueprintGallery");
+    if (!Directory.Exists(generatedProject)) blueprint.GenerateProject(generatedProject);
+    var sourceDiagram = blueprint.Analyze().ToClassDiagram(new UmlOptions { Theme = LensTheme.Blueprint, Title = "Gallery · generated from C#" });
+    SaveDiagram(sourceDiagram, directory, "blueprint-diagram");
     model.SaveHtml(Path.Combine(directory, "architecture-report.html"));
     model.SaveHtml(Path.Combine(directory, "architecture-uk.html"), LensLanguage.Ukrainian);
     model.SaveMarkdown(Path.Combine(directory, "type-reference.md"));
@@ -90,4 +112,12 @@ static void Demo(string directory)
         new("events"), new("generics"), new("designPatterns"), new("execution")).Evaluate(model)
         .SaveHtml(Path.Combine(directory, "educational-review.html"), LensLanguage.Ukrainian);
     Console.WriteLine("Generated the gallery diagrams and reports in " + Path.GetFullPath(directory));
+}
+
+static void SaveDiagram(LensDiagram diagram, string directory, string name)
+{
+    foreach (var extension in new[] { ".svg", ".puml", ".mmd", ".dot", ".diagram.json" })
+        diagram.Save(Path.Combine(directory, name + extension));
+    diagram.SavePng(Path.Combine(directory, name + ".png"));
+    diagram.SaveJpeg(Path.Combine(directory, name + ".jpg"));
 }

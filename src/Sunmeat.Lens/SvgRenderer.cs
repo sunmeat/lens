@@ -26,11 +26,14 @@ internal static class SvgRenderer
         for (var row = 0; row < rows.Length; row++)
         {
             var top = y;
-            var height = rows[row].Max(node => Height(node));
+            var memberLines = rows[row].Select(node => node.Rows.SelectMany(value =>
+                Wrap(value).Select(line => (Text: line, Full: value))).ToArray()).ToArray();
+            var height = memberLines.Max(lines => Height(lines.Length));
             for (var col = 0; col < rows[row].Length; col++)
             {
                 var node = rows[row][col];
-                boxes.Add(node.Id, new(node, Margin + col * Column, top, Height(node), row, top + height));
+                var lines = memberLines[col];
+                boxes.Add(node.Id, new(node, Margin + col * Column, top, Height(lines.Length), row, top + height, lines));
             }
             y += height + Gutter;
         }
@@ -79,21 +82,42 @@ internal static class SvgRenderer
             Label(box.X + 22, box.Y + 20, "«" + Trim(node.Stereotype, 36) + "»", theme.Accent, 10, bold: true),
             Label(box.X + 22, box.Y + 39, Trim(node.Label, 32), theme.Ink, 15, bold: true));
         if (node.Group.Length != 0) group.Add(Label(box.X + 22, box.Y + 54, Trim(node.Group, 44), theme.Muted, 9));
-        if (!node.Rows.IsEmpty)
+        if (box.Lines.Length != 0)
         {
             group.Add(new XElement(Svg + "line", A("x1", box.X), A("x2", box.X + BoxWidth), A("y1", box.Y + Header),
                 A("y2", box.Y + Header), A("stroke", theme.Line), A("stroke-opacity", "0.4")));
-            for (var i = 0; i < node.Rows.Length; i++)
+            for (var i = 0; i < box.Lines.Length; i++)
             {
-                var label = Label(box.X + 13, box.Y + Header + 15 + i * RowHeight, Trim(node.Rows[i], 42), theme.Ink, 10);
-                label.Add(A("font-family", "monospace"), new XElement(Svg + "title", TextSafety.Xml(node.Rows[i])));
-                group.Add(label);
+                var line = box.Lines[i];
+                var label = Label(box.X + 13, box.Y + Header + 15 + i * RowHeight, line.Text, theme.Ink, 10);
+                label.Add(A("font-family", "monospace"));
+                group.Add(new XElement(Svg + "g", new XElement(Svg + "title", TextSafety.Xml(line.Full)), label));
             }
         }
         return group;
     }
 
-    private static int Height(LensDiagramNode node) => Header + Math.Max(5, node.Rows.Length * RowHeight + 5);
+    private static int Height(int rowCount) => Header + rowCount * RowHeight + 5;
+
+    private static IEnumerable<string> Wrap(string value)
+    {
+        const int width = 42;
+        for (var part = 0; part < 2; part++)
+        {
+            var offsets = StringInfo.ParseCombiningCharacters(value);
+            if (offsets.Length <= width)
+            {
+                yield return value;
+                yield break;
+            }
+            var cut = offsets[width];
+            var space = value.LastIndexOf(' ', cut - 1);
+            if (space > offsets[width / 2]) cut = space;
+            yield return value[..cut].TrimEnd();
+            value = value[cut..].TrimStart();
+        }
+        if (value.Length > 0) yield return Trim(value, width);
+    }
 
     private static IEnumerable<(LensDiagramNode Node, int Rank)> Ranks(LensDiagram diagram)
     {
@@ -147,7 +171,7 @@ internal static class SvgRenderer
         var node = new XElement(Svg + "text", A("x", x), A("y", y), A("fill", color), A("font-size", size),
             TextSafety.Xml(value));
         if (bold) node.Add(A("font-weight", "650"));
-        if (size != 10 || bold) node.Add(A("font-family", "system-ui, sans-serif"));
+        if (size != 10 || bold) node.Add(A("font-family", "Arial, sans-serif"));
         return node;
     }
 
@@ -160,7 +184,7 @@ internal static class SvgRenderer
         return positions.Length <= length ? value : value[..positions[length - 1]] + "…";
     }
 
-    private sealed record Box(LensDiagramNode Node, int X, int Y, int Height, int Row, int RowBottom)
+    private sealed record Box(LensDiagramNode Node, int X, int Y, int Height, int Row, int RowBottom, (string Text, string Full)[] Lines)
     {
         internal int Bottom => Y + Height;
     }

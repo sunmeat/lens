@@ -164,15 +164,19 @@ public sealed class LensSourceInspector
         }
     }
 
+    internal LensModel AnalyzeBlueprint(ImmutableArray<SourceDocument> documents, string name, ImmutableArray<string> symbols,
+        bool executable, CancellationToken token) =>
+        Compile(documents, name, symbols, true, [], Options, token, executable).Model;
+
     private static (LensModel Model, Compilation Compilation) Compile(ImmutableArray<SourceDocument> documents, string assemblyName,
-        ImmutableArray<string> symbols, bool implicitUsings, ImmutableArray<MetadataReference> references, LensOptions options, CancellationToken token)
+        ImmutableArray<string> symbols, bool implicitUsings, ImmutableArray<MetadataReference> references, LensOptions options, CancellationToken token, bool executable = false)
     {
         token.ThrowIfCancellationRequested();
         var parse = new CSharpParseOptions(LanguageVersion.Latest, DocumentationMode.Parse, preprocessorSymbols: symbols);
         var trees = documents.Select(document => CSharpSyntaxTree.ParseText(document.Text, parse, document.Path, cancellationToken: token)).ToArray();
         var settings = new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, allowUnsafe: true,
             nullableContextOptions: NullableContextOptions.Enable, concurrentBuild: false);
-        if (trees.Any(tree => tree.GetRoot(token).ChildNodes().Any(node => node is Microsoft.CodeAnalysis.CSharp.Syntax.GlobalStatementSyntax)))
+        if (executable || trees.Any(tree => tree.GetRoot(token).ChildNodes().Any(node => node is Microsoft.CodeAnalysis.CSharp.Syntax.GlobalStatementSyntax)))
             settings = settings.WithOutputKind(OutputKind.ConsoleApplication);
         var compilationTrees = implicitUsings ? trees.Append(CSharpSyntaxTree.ParseText(
             "global using System; global using System.Collections.Generic; global using System.IO; global using System.Linq;" +

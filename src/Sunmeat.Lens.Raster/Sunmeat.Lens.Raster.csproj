@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(LensFrameworks)</TargetFrameworks>
+    <PackageId>Sunmeat.Lens.Raster</PackageId>
+    <IsPackable>true</IsPackable>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>High-resolution PNG and JPEG export for Sunmeat.Lens diagrams, with the same layout and styles as SVG.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sunmeat.Lens/Sunmeat.Lens.csproj" />
+    <PackageReference Include="Svg.Skia" Version="5.2.4" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.151.1" />
+  </ItemGroup>
+</Project>

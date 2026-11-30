@@ -2,7 +2,7 @@
 
 [English](../compatibility.md) · [README](../../README.uk.md)
 
-Обидва пакети орієнтовані на .NET 8, 9, 10 і 11. Збирайте репозиторій за допомогою .NET SDK, зафіксованого в `global.json`. CI збирає, тестує й установлює пакети на Linux, Windows і macOS. [Матриця CI](https://github.com/sunmeat/lens/actions/workflows/ci.yml)
+Усі три пакети орієнтовані на .NET 8, 9, 10 і 11. Збирайте репозиторій за допомогою .NET SDK, зафіксованого в `global.json`. CI збирає, тестує й установлює пакети на Linux, Windows і macOS. [Матриця CI](https://github.com/sunmeat/lens/actions/workflows/ci.yml)
 
 Ядро використовує платформні Reflection, System.Reflection.Metadata і System.Text.Json. Додатковий модуль використовує Microsoft.CodeAnalysis.CSharp 5.12. Аналіз компілює модель з останнім стабільним режимом мови цього пакета й платформними посиланнями .NET поточного середовища. Для проєктів із додатковими компонентами можуть знадобитися посилання або вхідні дані збірки поза межами безпечного сканування. Підтримувані метадані керованих DLL і EXE можна прочитати без запуску їхньої цільової платформи. Перевірка Native AOT та trimming запланована.
 

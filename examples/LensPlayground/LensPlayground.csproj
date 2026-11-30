@@ -3,10 +3,14 @@
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">$(NETCoreSdkPortableRuntimeIdentifier)</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Sunmeat.Lens/Sunmeat.Lens.csproj" />
     <ProjectReference Include="../../src/Sunmeat.Lens.Roslyn/Sunmeat.Lens.Roslyn.csproj" />
+    <ProjectReference Include="../../src/Sunmeat.Lens.Raster/Sunmeat.Lens.Raster.csproj" />
     <ProjectReference Include="../EducationalDemo/EducationalDemo.csproj" />
+    <None Include="../BlueprintDemo/gallery.lens.json" Link="gallery.lens.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

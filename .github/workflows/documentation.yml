@@ -18,6 +18,8 @@ jobs:
             11.0.x
       - run: bash scripts/check-readme.sh
       - run: dotnet run -c Release --project examples/LensPlayground -- --demo artifacts/demo
+      - run: dotnet run -c Release --no-build --project examples/LensPlayground -- --diagram examples/EducationalDemo/Gallery.cs artifacts/demo/source
+      - run: dotnet run -c Release --no-build --project examples/LensPlayground -- --blueprint artifacts/demo/source/project.lens.json artifacts/demo/RecreatedGallery
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lens-documentation-demo

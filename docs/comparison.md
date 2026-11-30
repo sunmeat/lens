@@ -18,3 +18,5 @@ The core owns an immutable model shared by the reflection and metadata frontends
 | Doxygen | Cross-language API documentation | [GPL-2.0](https://github.com/doxygen/doxygen/blob/master/LICENSE) |
 
 Sunmeat.Lens exports diagram syntax and renders its own SVG. It has no external package dependencies. Sunmeat.Lens.Roslyn depends on the independently distributed Microsoft.CodeAnalysis.CSharp package. The test and benchmark tools ship separately.
+
+Sunmeat.Lens.Raster uses the optional [Svg.Skia](https://www.nuget.org/packages/Svg.Skia/5.2.4) and [SkiaSharp](https://github.com/mono/SkiaSharp) MIT-licensed packages.

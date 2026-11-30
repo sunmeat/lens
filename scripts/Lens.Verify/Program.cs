@@ -21,6 +21,7 @@ else if (mode == "package")
     var feed = Path.GetFullPath(args[2]);
     CheckPackage(feed, "Sunmeat.Lens", []);
     CheckPackage(feed, "Sunmeat.Lens.Roslyn", ["Microsoft.CodeAnalysis.CSharp", "Sunmeat.Lens"]);
+    CheckPackage(feed, "Sunmeat.Lens.Raster", ["SkiaSharp.NativeAssets.Linux", "Sunmeat.Lens", "Svg.Skia"]);
     await Smoke(root, feed);
 }
 else throw new ArgumentException("Expected readme or package verification mode.");
@@ -113,24 +114,32 @@ async Task Smoke(string directory, string? feed)
     var work = Directory.CreateTempSubdirectory("lens-verify-").FullName;
     try
     {
-        var references = feed is null
-            ? "<ProjectReference Include=\"" + SecurityElement.Escape(Path.Combine(directory, "src", "Sunmeat.Lens.Roslyn", "Sunmeat.Lens.Roslyn.csproj")) + "\"/>"
-            : $"<PackageReference Include=\"Sunmeat.Lens.Roslyn\" Version=\"[{version}]\" />";
         var frameworks = feed is null ? "<TargetFramework>net11.0</TargetFramework>" :
             "<TargetFrameworks>" + string.Join(';', targets) + "</TargetFrameworks>";
-        var example = $"""
-            <Project Sdk="Microsoft.NET.Sdk">
-              <PropertyGroup>
-                {frameworks}
-                <CheckEolTargetFramework>false</CheckEolTargetFramework>
-                <ImplicitUsings>enable</ImplicitUsings>
-                <Nullable>enable</Nullable>
-                <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-                <OutputType>Exe</OutputType>
-              </PropertyGroup>
-              <ItemGroup>{references}</ItemGroup>
-            </Project>
-            """;
+        var runtime = System.Runtime.InteropServices.RuntimeInformation.RuntimeIdentifier;
+
+        string Example(IEnumerable<string> modules)
+        {
+            var references = string.Concat(modules.Select(module => feed is null
+                ? "<ProjectReference Include=\"" + SecurityElement.Escape(Path.Combine(directory, "src", module, module + ".csproj")) + "\"/>"
+                : $"<PackageReference Include=\"{module}\" Version=\"[{version}]\" />"));
+            return $"""
+                <Project Sdk="Microsoft.NET.Sdk">
+                  <PropertyGroup>
+                    {frameworks}
+                    <RuntimeIdentifier>{runtime}</RuntimeIdentifier>
+                    <SelfContained>false</SelfContained>
+                    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+                    <ImplicitUsings>enable</ImplicitUsings>
+                    <Nullable>enable</Nullable>
+                    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+                    <OutputType>Exe</OutputType>
+                  </PropertyGroup>
+                  <ItemGroup>{references}</ItemGroup>
+                </Project>
+                """;
+        }
+
         if (feed is null)
         {
             var text = Read(directory, "README.md");
@@ -139,15 +148,19 @@ async Task Smoke(string directory, string? feed)
             for (var i = 0; i < code.Length; i++)
             {
                 var path = Directory.CreateDirectory(Path.Combine(work, "Example" + i)).FullName;
-                await File.WriteAllTextAsync(Path.Combine(path, "Example.csproj"), example);
+                var modules = new List<string> { "Sunmeat.Lens" };
+                if (code[i].Contains("using Sunmeat.Lens.Roslyn;", StringComparison.Ordinal)) modules.Add("Sunmeat.Lens.Roslyn");
+                if (code[i].Contains("using Sunmeat.Lens.Raster;", StringComparison.Ordinal)) modules.Add("Sunmeat.Lens.Raster");
+                await File.WriteAllTextAsync(Path.Combine(path, "Example.csproj"), Example(modules));
                 await File.WriteAllTextAsync(Path.Combine(path, "Program.cs"), code[i]);
                 await Dotnet(path, null, "run", "--project", "Example.csproj", "-c", "Release");
+                Directory.Delete(path, recursive: true);
             }
             Console.WriteLine($"Both READMEs passed all {code.Length} shared C# examples.");
             return;
         }
 
-        await File.WriteAllTextAsync(Path.Combine(work, "Smoke.csproj"), example);
+        await File.WriteAllTextAsync(Path.Combine(work, "Smoke.csproj"), Example(["Sunmeat.Lens.Roslyn", "Sunmeat.Lens.Raster"]));
         await File.WriteAllTextAsync(Path.Combine(work, "NuGet.Config"), $"""
             <configuration>
               <packageSources>
@@ -166,6 +179,7 @@ async Task Smoke(string directory, string? feed)
             using System.Xml.Linq;
             using Sunmeat.Lens;
             using Sunmeat.Lens.Roslyn;
+            using Sunmeat.Lens.Raster;
             var info = Lens.Inspect<Person>();
             if (!info.ToText().Contains("Name")) throw new InvalidOperationException("Type inspection failed.");
             var package = typeof(LensOptions).Assembly;
@@ -182,13 +196,36 @@ async Task Smoke(string directory, string? feed)
             model.SaveHtml("report.html", LensLanguage.Ukrainian);
             if (!File.ReadAllText("report.html").Contains("Огляд архітектури"))
                 throw new InvalidOperationException("The offline Ukrainian report was not saved.");
+            var major = Environment.Version.Major;
+            var blueprint = new LensProjectBlueprint("Recreated")
+            {
+                TargetFramework = $"net{major}.0",
+                Files = [new("Models/Item.cs")
+                {
+                    Namespace = "Models",
+                    Types = [new("Item") { Members = ["public int Number() => 7;"] }]
+                }]
+            };
+            blueprint.SaveJson("source.lens.json");
+            var loaded = LensProjectBlueprint.LoadJson("source.lens.json");
+            var classes = loaded.Analyze().ToClassDiagram();
+            classes.SavePng("classes.png");
+            classes.SaveJpeg("classes.jpg");
+            if (File.ReadAllBytes("classes.png")[0] != 137 || File.ReadAllBytes("classes.jpg")[0] != 255)
+                throw new InvalidOperationException("An installed raster exporter produced an invalid file.");
+            loaded.GenerateProject("generated-" + major);
             public sealed class Person { public string Name { get; set; } = ""; }
             """);
         var cache = Path.Combine(work, "packages");
         await Dotnet(work, cache, "restore", "Smoke.csproj", "--configfile", "NuGet.Config");
         await Dotnet(work, cache, "build", "Smoke.csproj", "-c", "Release", "--no-restore");
-        foreach (var target in targets) await Dotnet(work, cache, "run", "--project", "Smoke.csproj", "-f", target, "-c", "Release", "--no-build");
-        Console.WriteLine("Local-feed smoke tests passed on all four .NET versions.");
+        foreach (var target in targets)
+        {
+            await Dotnet(work, cache, "run", "--project", "Smoke.csproj", "-f", target, "-c", "Release", "--no-build");
+            var major = target[3..target.IndexOf('.')];
+            await Dotnet(work, cache, "build", Path.Combine("generated-" + major, "Recreated.csproj"), "-c", "Release", "-p:CheckEolTargetFramework=false");
+        }
+        Console.WriteLine("Local-feed smoke tests, raster exports and regenerated project builds passed on all four .NET versions.");
     }
     finally { Directory.Delete(work, true); }
 }
