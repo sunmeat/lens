@@ -140,23 +140,39 @@ Run without arguments to inspect your own assemblies and projects in the interac
 
 ## Sunmeat ecosystem
 
-| Library | Purpose |
-| --- | --- |
-| [Sunmeat.Prism](https://github.com/sunmeat/prism) | Serialization |
-| [Sunmeat.Pulse](https://github.com/sunmeat/pulse) | Logging |
-| [Sunmeat.Guard](https://github.com/sunmeat/guard) | Validation |
-| [Sunmeat.Diff](https://github.com/sunmeat/diff) | Data comparison and patches |
-| [Sunmeat.Morph](https://github.com/sunmeat/morph) | Object mapping |
-| [Sunmeat.Forge](https://github.com/sunmeat/forge) | Synthetic test data |
-| [Sunmeat.Lens](https://github.com/sunmeat/lens) | Code inspection and architecture |
+Independent .NET libraries with a shared philosophy: simple APIs, modularity and open source.
+
+| Library | Purpose | NuGet / Status |
+| --- | --- | --- |
+| [Sunmeat.Prism](https://github.com/sunmeat/prism) | Serialization and format conversion | [NuGet](https://www.nuget.org/packages/Sunmeat.Prism) |
+| [Sunmeat.Pulse](https://github.com/sunmeat/pulse) | Structured logging | [NuGet](https://www.nuget.org/packages/Sunmeat.Pulse) |
+| [Sunmeat.Nexus](https://github.com/sunmeat/nexus) | HTTP requests and API communication | [NuGet](https://www.nuget.org/packages/Sunmeat.Nexus) |
+| [Sunmeat.Lens](https://github.com/sunmeat/lens) **(this project)** | Code analysis and architecture visualization | [NuGet](https://www.nuget.org/packages/Sunmeat.Lens) · [Roslyn](https://www.nuget.org/packages/Sunmeat.Lens.Roslyn) · [Raster](https://www.nuget.org/packages/Sunmeat.Lens.Raster) |
+| [Sunmeat.Guard](https://github.com/sunmeat/guard) | Validation and argument checks | [NuGet](https://www.nuget.org/packages/Sunmeat.Guard) |
+| [Sunmeat.Diff](https://github.com/sunmeat/diff) | Data comparison and patches | [NuGet](https://www.nuget.org/packages/Sunmeat.Diff) |
+| [Sunmeat.Morph](https://github.com/sunmeat/morph) | Object mapping and transformation | [NuGet](https://www.nuget.org/packages/Sunmeat.Morph) |
+| [Sunmeat.Forge](https://github.com/sunmeat/forge) | Synthetic data and test fixtures | [NuGet](https://www.nuget.org/packages/Sunmeat.Forge) |
+| [Sunmeat.Signal](https://github.com/sunmeat/signal) | Multichannel notifications | [NuGet](https://www.nuget.org/packages/Sunmeat.Signal) · [Extensions.DependencyInjection](https://www.nuget.org/packages/Sunmeat.Signal.Extensions.DependencyInjection) |
+| [Sunmeat.Vault](https://github.com/sunmeat/vault) | Cryptography and secret storage | [NuGet](https://www.nuget.org/packages/Sunmeat.Vault) |
+| [Sunmeat.Portal](https://github.com/sunmeat/portal) | File systems, storage and backups | Not publicly listed |
+| [Sunmeat.Scribe](https://github.com/sunmeat/scribe) | Document generation and processing | In development |
+| [Sunmeat.Flux](https://github.com/sunmeat/flux) | In-process Mediator, CQRS and Event Bus | In development |
+| [Sunmeat.Synapse](https://github.com/sunmeat/synapse) | Unified AI API and model routing | In development |
+
+[All published packages](https://www.nuget.org/profiles/sunmeat) · [Ecosystem website](https://sunmeat.dev/)
+
+
+---
 
 ## ❤️ Support the project
 
 Sunmeat.Lens is free and open source. Voluntary support helps maintain the library, documentation and examples.
 
-[![Support development](https://img.shields.io/badge/Support_development-EA4AAA?logo=githubsponsors&logoColor=white)](https://sunmeat.dev/support)
-[![Patreon](https://img.shields.io/badge/Patreon-FF424D?logo=patreon&logoColor=white)](https://www.patreon.com/sunmeat)
-[![Monobank](https://img.shields.io/badge/Monobank-000000?logoColor=white)](https://send.monobank.ua/2YRyvEGWAn)
+[![Support development](https://img.shields.io/badge/Support_development-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://sunmeat.dev/support)
+[![Patreon](https://img.shields.io/badge/Patreon-000000?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/sunmeat)
+[![Monobank](https://img.shields.io/badge/Monobank-181717?style=for-the-badge&logoColor=white)](https://send.monobank.ua/2YRyvEGWAn)
+[![Star on GitHub](https://img.shields.io/badge/Star_on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sunmeat/lens)
+[![Developer website](https://img.shields.io/badge/sunmeat.dev-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://sunmeat.dev/)
 
 ## License
 
