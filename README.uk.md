@@ -10,7 +10,7 @@
 [![CI](https://github.com/sunmeat/lens/actions/workflows/ci.yml/badge.svg)](https://github.com/sunmeat/lens/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/sunmeat/lens/blob/main/LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010%20%7C%2011-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
-[![Support development](https://img.shields.io/badge/Support_development-EA4AAA?logo=githubsponsors&logoColor=white)](https://sunmeat.dev/support)
+[![Підтримати розробку](https://img.shields.io/badge/Support_development-EA4AAA?logo=githubsponsors&logoColor=white)](https://sunmeat.dev/support)
 
 [English](https://github.com/sunmeat/lens/blob/main/README.md)
 
@@ -140,23 +140,39 @@ dotnet run -c Release --project examples/LensPlayground -- --demo artifacts/demo
 
 ## Екосистема Sunmeat
 
-| Бібліотека | Призначення |
-| --- | --- |
-| [Sunmeat.Prism](https://github.com/sunmeat/prism) | Серіалізація |
-| [Sunmeat.Pulse](https://github.com/sunmeat/pulse) | Журналювання |
-| [Sunmeat.Guard](https://github.com/sunmeat/guard) | Валідація |
-| [Sunmeat.Diff](https://github.com/sunmeat/diff) | Порівняння даних і патчі |
-| [Sunmeat.Morph](https://github.com/sunmeat/morph) | Перетворення об’єктів |
-| [Sunmeat.Forge](https://github.com/sunmeat/forge) | Синтетичні тестові дані |
-| [Sunmeat.Lens](https://github.com/sunmeat/lens) | Аналіз коду й архітектури |
+Незалежні бібліотеки .NET зі спільною філософією: простий API, модульність і відкритий код.
+
+| Бібліотека | Призначення | NuGet / Статус |
+| --- | --- | --- |
+| [Sunmeat.Prism](https://github.com/sunmeat/prism) | Серіалізація та перетворення форматів | [NuGet](https://www.nuget.org/packages/Sunmeat.Prism) |
+| [Sunmeat.Pulse](https://github.com/sunmeat/pulse) | Структуроване логування | [NuGet](https://www.nuget.org/packages/Sunmeat.Pulse) |
+| [Sunmeat.Nexus](https://github.com/sunmeat/nexus) | HTTP-запити та взаємодія з API | [NuGet](https://www.nuget.org/packages/Sunmeat.Nexus) |
+| [Sunmeat.Lens](https://github.com/sunmeat/lens) **(цей проєкт)** | Аналіз коду та візуалізація архітектури | [NuGet](https://www.nuget.org/packages/Sunmeat.Lens) · [Roslyn](https://www.nuget.org/packages/Sunmeat.Lens.Roslyn) · [Raster](https://www.nuget.org/packages/Sunmeat.Lens.Raster) |
+| [Sunmeat.Guard](https://github.com/sunmeat/guard) | Валідація та перевірка аргументів | [NuGet](https://www.nuget.org/packages/Sunmeat.Guard) |
+| [Sunmeat.Diff](https://github.com/sunmeat/diff) | Порівняння даних і патчі | [NuGet](https://www.nuget.org/packages/Sunmeat.Diff) |
+| [Sunmeat.Morph](https://github.com/sunmeat/morph) | Зіставлення та перетворення об’єктів | [NuGet](https://www.nuget.org/packages/Sunmeat.Morph) |
+| [Sunmeat.Forge](https://github.com/sunmeat/forge) | Синтетичні та тестові дані | [NuGet](https://www.nuget.org/packages/Sunmeat.Forge) |
+| [Sunmeat.Signal](https://github.com/sunmeat/signal) | Багатоканальні сповіщення | [NuGet](https://www.nuget.org/packages/Sunmeat.Signal) · [Extensions.DependencyInjection](https://www.nuget.org/packages/Sunmeat.Signal.Extensions.DependencyInjection) |
+| [Sunmeat.Vault](https://github.com/sunmeat/vault) | Криптографія та зберігання секретів | [NuGet](https://www.nuget.org/packages/Sunmeat.Vault) |
+| [Sunmeat.Portal](https://github.com/sunmeat/portal) | Файлові системи, сховища та резервні копії | Не в публічному каталозі |
+| [Sunmeat.Scribe](https://github.com/sunmeat/scribe) | Створення та обробка документів | У розробці |
+| [Sunmeat.Flux](https://github.com/sunmeat/flux) | Внутрішньопроцесний Mediator, CQRS та Event Bus | У розробці |
+| [Sunmeat.Synapse](https://github.com/sunmeat/synapse) | Єдиний API для ШІ та маршрутизація моделей | У розробці |
+
+[Усі опубліковані пакети](https://www.nuget.org/profiles/sunmeat) · [Сайт екосистеми](https://sunmeat.dev/)
+
+
+---
 
 ## ❤️ Підтримайте проєкт
 
 Sunmeat.Lens — безкоштовна бібліотека з відкритим кодом. Добровільна підтримка допомагає розвивати бібліотеку, документацію та приклади.
 
-[![Support development](https://img.shields.io/badge/Support_development-EA4AAA?logo=githubsponsors&logoColor=white)](https://sunmeat.dev/support)
-[![Patreon](https://img.shields.io/badge/Patreon-FF424D?logo=patreon&logoColor=white)](https://www.patreon.com/sunmeat)
-[![Monobank](https://img.shields.io/badge/Monobank-000000?logoColor=white)](https://send.monobank.ua/2YRyvEGWAn)
+[![Підтримати розробку](https://img.shields.io/badge/Support_development-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://sunmeat.dev/support)
+[![Patreon](https://img.shields.io/badge/Patreon-000000?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/sunmeat)
+[![Monobank](https://img.shields.io/badge/Monobank-181717?style=for-the-badge&logoColor=white)](https://send.monobank.ua/2YRyvEGWAn)
+[![Зірка на GitHub](https://img.shields.io/badge/Star_on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sunmeat/lens)
+[![Сайт розробника](https://img.shields.io/badge/sunmeat.dev-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://sunmeat.dev/)
 
 ## Ліцензія
 
