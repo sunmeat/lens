@@ -16,7 +16,7 @@ Inspect .NET types and assemblies, generate UML, and explore dependencies in an 
 
 ## Install
 
-Version **1.0.0** is prepared for release. Use the local build before NuGet.org publication. The optional Roslyn package analyzes C# files, projects and solutions. The Raster package exports PNG and JPEG.
+Current release: **1.0.0**. The core, Roslyn and Raster packages are available on NuGet. The optional Roslyn package analyzes C# files, projects and solutions. The Raster package exports PNG and JPEG.
 
 ```shell
 dotnet add package Sunmeat.Lens --version 1.0.0
@@ -177,3 +177,8 @@ Sunmeat.Lens is free and open source. Voluntary support helps maintain the libra
 ## License
 
 [MIT](https://github.com/sunmeat/lens/blob/main/LICENSE). Copyright © 2026 Oleksandr Zahoruiko · sunmeat.dev.
+
+---
+
+**Built with curiosity. Shared with the community.**
+
