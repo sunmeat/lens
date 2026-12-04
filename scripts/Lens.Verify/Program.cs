@@ -58,7 +58,7 @@ void CheckReadmes(string directory)
         Console.WriteLine(file + " passed link, Markdown, version and badge checks.");
     }
     Need(examples[0].SequenceEqual(examples[1]) && headings[0] == headings[1], "README structure or examples differ.");
-    Need(Read(directory, ".github/FUNDING.yml").Trim() == "patreon: sunmeat\ncustom: https://send.monobank.ua/2YRyvEGWAn", "Incorrect FUNDING.yml.");
+    Need(Read(directory, ".github/FUNDING.yml").Trim() == "custom:\n  - https://sunmeat.dev/support", "Incorrect FUNDING.yml.");
     Console.WriteLine("FUNDING.yml verified.");
 }
 
